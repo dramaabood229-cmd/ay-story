@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A & Y | عبدالرحمن & ياسمين — مولد القمر</title>
+  <!-- Google Fonts: Amiri, Tajawal, Aref Ruqaa, Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-midnight: #07060a;
+      --bg-velvet: #140f1a;
+      --gold: #e8c88b;
+      --gold-light: #fdf0d5;
+      --rose-gold: #d4a5a5;
+      --ivory: #fdf8f0;
+      --muted: #cabdc4;
+      --card-bg: rgba(20, 15, 26, 0.72);
+      --border-gold: rgba(232, 200, 139, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% -10%, #2a1931 0%, var(--bg-velvet) 44%, var(--bg-midnight) 100%);
+      color: var(--ivory);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-poetic { font-family: 'Amiri', serif; }
+    .font-ruqaa { font-family: 'Aref Ruqaa', serif; }
+    .font-english { font-family: 'Cormorant Garamond', serif; }
+
+    /* Background Stars Canvas & Celebration Canvas */
+    #starsCanvas, #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #starsCanvas { z-index: 0; }
+    #celebrationCanvas { z-index: 45; }
+
+    /* Soft Aurora / Nebula Glow */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(125px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+    .orb-gold {
+      width: 48vw;
+      height: 48vw;
+      background: radial-gradient(circle, rgba(232, 200, 139, 0.22), transparent 70%);
+      top: -16vw;
+      right: -12vw;
+    }
+    .orb-rose {
+      width: 46vw;
+      height: 46vw;
+      background: radial-gradient(circle, rgba(212, 165, 165, 0.2), transparent 70%);
+      bottom: -10vw;
+      left: -12vw;
+      animation-delay: -6s;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-3vw, 2vw) scale(1.08); }
+    }
+
+    /* Full-Screen Golden Shimmer Flash on Celebration */
+    #screenShimmer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 44;
+      background: radial-gradient(circle at center, rgba(253, 240, 213, 0.45), rgba(232, 200, 139, 0.16) 45%, transparent 78%);
+      opacity: 0;
+    }
+    #screenShimmer.active {
+      animation: shimmerFlash 2.2s ease-out forwards;
+    }
+    @keyframes shimmerFlash {
+      0% { opacity: 0; transform: scale(0.85); }
+      25% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    /* Shimmering Luxury Monogram */
+    .monogram-shimmer {
+      background: linear-gradient(110deg, #b8915a 10%, #fdf8f0 38%, #d4a5a5 55%, #e8c88b 75%, #b8915a 95%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6.5s linear infinite;
+      filter: drop-shadow(0 0 34px rgba(232, 200, 139, 0.36));
+    }
+    @keyframes shimmer {
+      to { background-position: 240% center; }
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(232, 200, 139, 0.58);
+      box-shadow: 0 26px 56px rgba(232, 200, 139, 0.14);
+      transform: translateY(-4px);
+    }
+
+    /* Countdown Shell */
+    .countdown-shell {
+      background: linear-gradient(145deg, rgba(232, 200, 139, 0.14), rgba(18, 12, 23, 0.9) 55%, rgba(212, 165, 165, 0.14));
+      border: 1px solid rgba(232, 200, 139, 0.45);
+      box-shadow: 0 0 55px rgba(232, 200, 139, 0.14), inset 0 0 30px rgba(212, 165, 165, 0.08);
+      backdrop-filter: blur(16px);
+    }
+
+    /* Highlighted Milestone */
+    .milestone-highlight {
+      background: linear-gradient(145deg, rgba(232, 200, 139, 0.18), rgba(24, 15, 30, 0.95) 55%, rgba(212, 165, 165, 0.18));
+      border: 1px solid rgba(232, 200, 139, 0.72);
+      box-shadow: 0 0 50px rgba(232, 200, 139, 0.2), inset 0 0 30px rgba(212, 165, 165, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .milestone-highlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 28%, rgba(253, 240, 213, 0.15) 50%, transparent 72%);
+      transform: translateX(-120%);
+      animation: sheen 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 55% { transform: translateX(-120%); }
+      100% { transform: translateX(120%); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Timeline Line & Nodes */
+    .timeline-line {
+      background: linear-gradient(to bottom, transparent, rgba(232, 200, 139, 0.55) 8%, rgba(212, 165, 165, 0.65) 92%, transparent);
+    }
+    .timeline-dot {
+      box-shadow: 0 0 0 6px rgba(232, 200, 139, 0.16), 0 0 20px rgba(232, 200, 139, 0.78);
+    }
+
+    /* Lock Screen */
+    #lockScreen {
+      background:
+        radial-gradient(circle at 50% 30%, rgba(44, 24, 54, 0.97) 0%, rgba(16, 11, 22, 0.98) 65%, #07060a 100%);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.95s;
+    }
+    #lockScreen.unlocked {
+      opacity: 0;
+      transform: scale(1.08);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.45s ease; }
+
+    /* Wax-Sealed Envelope / Letter Reveal */
+    .envelope-seal {
+      background: radial-gradient(circle at 35% 35%, #f5d89e 0%, #c9964f 65%, #8c6028 100%);
+      box-shadow: 0 12px 32px rgba(232, 200, 139, 0.35), inset 0 2px 6px rgba(255, 255, 255, 0.5);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .envelope-seal:hover {
+      transform: scale(1.08);
+      box-shadow: 0 16px 42px rgba(232, 200, 139, 0.52), inset 0 2px 8px rgba(255, 255, 255, 0.65);
+    }
+    .letter-body {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: max-height 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.9s ease,
+                  transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letter-body.open {
+      max-height: 1200px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Final Creative Floating Card */
+    .finale-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(20px) scale(0.95);
+      transition: max-height 0.9s ease, opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .finale-reveal.show {
+      max-height: 600px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Soft Pulse */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 24px rgba(232, 200, 139, 0.25); }
+      50% { transform: scale(1.02); box-shadow: 0 0 42px rgba(232, 200, 139, 0.48); }
+    }
+    .pulse-glow { animation: softPulse 3.4s ease-in-out infinite; }
+
+    /* Equalizer Bars */
+    .eq-bar {
+      width: 3px;
+      height: 14px;
+      background: linear-gradient(to top, var(--gold), var(--rose-gold));
+      border-radius: 99px;
+      transform-origin: bottom;
+      animation: eq 1s ease-in-out infinite;
+      animation-play-state: paused;
+    }
+    .eq-playing .eq-bar { animation-play-state: running; }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 18px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.38s; height: 11px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.14s; height: 15px; }
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.32); opacity: 0.6; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="relative antialiased selection:bg-[#e8c88b]/30 selection:text-[#fdf0d5]">
+
+  <!-- Cosmic Background & Celebration Layers -->
+  <canvas id="starsCanvas"></canvas>
+  <canvas id="celebrationCanvas"></canvas>
+  <div id="screenShimmer"></div>
+  <div class="ambient-orb orb-gold"></div>
+  <div class="ambient-orb orb-rose"></div>
+
+  <!-- ========================================================= -->
+  <!-- 1. PASSWORD GATE (ENTRY SCREEN)                           -->
+  <!-- ========================================================= -->
+  <section id="lockScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center">
+    <div class="w-full max-w-md glass-card rounded-[2.2rem] p-8 sm:p-11 border border-[#e8c88b]/35 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-[#e8c88b]/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-48 h-48 rounded-full bg-[#d4a5a5]/10 blur-3xl pointer-events-none"></div>
+
+      <span dir="ltr" class="font-english text-xs tracking-[0.3em] text-[#e8c88b] uppercase block mb-2">
+        Written In The Stars
+      </span>
+
+      <h1 dir="ltr" class="font-english monogram-shimmer text-6xl sm:text-7xl font-semibold tracking-[0.14em] leading-none my-3 select-none">
+        A &amp; Y
+      </h1>
+
+      <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#e8c88b]/75 to-transparent mx-auto my-5"></div>
+
+      <p class="font-poetic text-xl sm:text-2xl leading-relaxed text-[#fdf8f0] mb-7">
+        هذه الحكاية لا تفتح إلا لصاحبة الاسم..<br />
+        اكتبي اسمك ليدخل القلب
+      </p>
+
+      <form id="unlockForm" class="space-y-4">
+        <div>
+          <input
+            id="passwordInput"
+            type="text"
+            autocomplete="off"
+            placeholder="اكتبي اسمك هنا"
+            class="w-full text-center px-5 py-3.5 rounded-full bg-[#09070d]/85 border border-[#e8c88b]/40 text-[#fdf8f0] placeholder-[#cabdc4]/55 focus:outline-none focus:border-[#e8c88b] focus:ring-2 focus:ring-[#e8c88b]/25 transition text-base"
+          />
+          <p id="lockError" class="text-xs text-[#d4a5a5] mt-2.5 min-h-[18px]"></p>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3.5 rounded-full bg-gradient-to-l from-[#e8c88b] via-[#f7e1b5] to-[#d4a5a5] text-[#140f1a] font-bold text-base shadow-[0_12px_34px_rgba(232,200,139,0.28)] hover:shadow-[0_16px_42px_rgba(212,165,165,0.42)] hover:-translate-y-0.5 active:scale-95 transition">
+          افتحي الحكاية يا قمري ✨
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 2. FLOATING GLASSMORPHIC AUDIO BAR                        -->
+  <!-- ========================================================= -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-md">
+    <div id="audioBar" class="glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-3 border-[#e8c88b]/35">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="playPauseBtn" aria-label="تشغيل أو إيقاف الأغنية"
+          class="w-10 h-10 shrink-0 rounded-full bg-gradient-to-br from-[#fdf0d5] to-[#c9964f] text-[#140f1a] flex items-center justify-center shadow-lg active:scale-95 transition">
+          <svg id="playIcon" class="w-4 h-4 mr-0.5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-2">
+            <span id="songLabel" class="text-sm font-medium text-[#fdf8f0] truncate">أغنية حكايتنا</span>
+            <div class="flex items-end gap-0.5 h-4 shrink-0" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+          <span id="audioStatus" class="text-[11px] text-[#cabdc4] truncate">جاهزة للتشغيل أو اختر MP3</span>
+        </div>
+      </div>
+
+      <label class="shrink-0 cursor-pointer text-[11px] px-3 py-1.5 rounded-full border border-[#e8c88b]/40 text-[#e8c88b] hover:bg-[#e8c88b]/15 transition">
+        اختر MP3
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+      </label>
+    </div>
+    <audio id="bgAudio" loop preload="metadata">
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. MAIN EXPERIENCE                                        -->
+  <!-- ========================================================= -->
+  <main class="relative z-10">
+
+    <!-- HERO + LIVE COUNTDOWN AT THE VERY TOP -->
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-5 sm:px-6 pt-12 pb-20">
+      <div class="mb-3 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#e8c88b]/30 bg-[#140f1a]/75 backdrop-blur-md">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#d4a5a5] animate-pulse"></span>
+        <span class="text-xs tracking-[0.22em] text-[#e8c88b] font-english uppercase" dir="ltr">
+          Pure Love • A &amp; Y
+        </span>
+      </div>
+
+      <h1 dir="ltr" class="font-english monogram-shimmer text-7xl sm:text-8xl md:text-9xl font-semibold tracking-[0.12em] leading-none my-2 select-none">
+        A &amp; Y
+      </h1>
+
+      <p class="font-ruqaa text-3xl sm:text-4xl text-[#fdf8f0] mt-2">
+        عبدالرحمن &amp; ياسمين
+      </p>
+      <p class="max-w-xl text-sm sm:text-base text-[#d9cbd2] mt-3 leading-relaxed font-light">
+        قصةُ عشقٍ لا تحتاجُ إلى صورٍ لتُرى.. فكلُّ حرفٍ فيها ينبضُ باسمكِ أنتِ.
+      </p>
+
+      <!-- PROMINENT LIVE COUNTDOWN TO 2027-01-25 -->
+      <div class="w-full max-w-2xl countdown-shell rounded-[2rem] p-6 sm:p-9 mt-8">
+        <span class="inline-block px-4 py-1 rounded-full text-xs bg-[#e8c88b]/15 text-[#fdf0d5] border border-[#e8c88b]/40 mb-3">
+          🌙💍 يوم العمر
+        </span>
+        <h2 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0]">
+          العدّ التنازلي ليوم مولد القمر.. ويوم الشبكة وتلبيس الدبل
+        </h2>
+        <p class="text-sm sm:text-base text-[#e8c88b] mt-1.5 mb-6 font-light">
+          25 يناير 2027 — اليوم الذي يكتمل فيه العُمر
+        </p>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+          <div class="rounded-2xl bg-[#09070d]/85 border border-[#e8c88b]/30 py-4 px-2">
+            <div id="cd-days" class="font-english text-3xl sm:text-4xl font-bold text-[#fdf0d5]">--</div>
+            <div class="text-xs text-[#cabdc4] mt-1">يوم</div>
+          </div>
+          <div class="rounded-2xl bg-[#09070d]/85 border border-[#e8c88b]/30 py-4 px-2">
+            <div id="cd-hours" class="font-english text-3xl sm:text-4xl font-bold text-[#fdf0d5]">--</div>
+            <div class="text-xs text-[#cabdc4] mt-1">ساعة</div>
+          </div>
+          <div class="rounded-2xl bg-[#09070d]/85 border border-[#e8c88b]/30 py-4 px-2">
+            <div id="cd-minutes" class="font-english text-3xl sm:text-4xl font-bold text-[#fdf0d5]">--</div>
+            <div class="text-xs text-[#cabdc4] mt-1">دقيقة</div>
+          </div>
+          <div class="rounded-2xl bg-[#09070d]/85 border border-[#e8c88b]/30 py-4 px-2">
+            <div id="cd-seconds" class="font-english text-3xl sm:text-4xl font-bold text-[#fdf0d5]">--</div>
+            <div class="text-xs text-[#cabdc4] mt-1">ثانية</div>
+          </div>
+        </div>
+        <p id="cd-message" class="text-sm text-[#fdf0d5] mt-4 hidden"></p>
+      </div>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="#timeline"
+          class="px-8 py-3.5 rounded-full bg-gradient-to-l from-[#e8c88b] to-[#f7e1b5] text-[#140f1a] font-semibold text-sm sm:text-base shadow-[0_10px_30px_rgba(232,200,139,0.28)] hover:shadow-[0_14px_38px_rgba(232,200,139,0.45)] hover:-translate-y-0.5 transition">
+          اقرئي فصول حكايتنا
+        </a>
+        <a href="#letter-section"
+          class="px-7 py-3.5 rounded-full border border-[#d4a5a5]/50 bg-[#140f1a]/75 text-[#fdf0d5] text-sm sm:text-base hover:bg-[#d4a5a5]/10 transition">
+          افتحي رسالتك السرية 💌
+        </a>
+      </div>
+    </section>
+
+    <!-- POETIC TIMELINE -->
+    <section id="timeline" class="max-w-3xl mx-auto px-5 sm:px-6 pt-8 pb-24">
+      <div class="text-center mb-16 reveal">
+        <span class="font-english text-sm tracking-[0.26em] text-[#e8c88b] uppercase block mb-2" dir="ltr">Our Chapters</span>
+        <h2 class="font-poetic text-3xl sm:text-4xl text-[#fdf8f0]">فصول حكايتنا.. كل تاريخٍ يحكي عشقًا</h2>
+      </div>
+
+      <div class="relative pr-8 sm:pr-12">
+        <div class="timeline-line absolute right-2.5 sm:right-3.5 top-2 bottom-2 w-[1.5px]"></div>
+
+        <!-- 1. 2026 / 09 / 25 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 09 / 25</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">أول خطوة (اتقدمت)</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              اللحظة اللي أعلنت فيها للعالم إن باب بيتكم هو عنوان روحي ومستقبلي.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. 2026 / 09 / 28 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 09 / 28</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">لما وافقتي</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              يوم ما الدنيا كلها ضحكتلي في كلمة واحدة منك، وحسيت إن الحياة بدأت تديني أجمل ما عندها.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. 2026 / 09 / 29 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 09 / 29</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">أول قعدة</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              أول مرة أقعد قدامك وأشوف إن كل الحلم اللي كنت بحلم بيه في قلبي سنين طويلة.. أهو قدامي وبأجمل صورة.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. 2026 / 10 / 04 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 10 / 04</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">قبولك</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              الختم اللي طمّن قلبي إنك مش مجرد نصيب.. إنتي أعظم هدية ربنا كتبها لي.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. 2026 / 10 / 06 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 10 / 06</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">الشرط بينا</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              اتفقنا على تفاصيلنا الصغيرة قبل الكبيرة، وإحنا عارفين إن اللي جاي كله أمان ودفء.
+            </p>
+          </div>
+        </article>
+
+        <!-- 6. 2026 / 10 / 23 -->
+        <article class="relative mb-10 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 10 / 23</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">الشرط قدام الكل</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              يوم ما بقى حبنا عهد واضح ومعلن وسط أهالينا، والكل شاهد إنك ليا وأنا ليكي.
+            </p>
+          </div>
+        </article>
+
+        <!-- 7. 2026 / 10 / 28 -->
+        <article class="relative mb-12 reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-7 w-3 h-3 rounded-full bg-[#e8c88b]"></span>
+          <div class="glass-card rounded-2xl p-6 sm:p-7">
+            <span dir="ltr" class="font-english inline-block text-lg sm:text-xl tracking-wider text-[#e8c88b] font-semibold">2026 / 10 / 28</span>
+            <h3 class="font-poetic text-2xl sm:text-3xl text-[#fdf8f0] mt-1 mb-2.5">أول قعدة وإنتي خطيبتي</h3>
+            <p class="text-[#d9cbd2] leading-loose text-sm sm:text-base">
+              أول نظرة وأنا عارف إنك خطيبتي.. لحظة خلتني أحب الدنيا كلها عشانك.
+            </p>
+          </div>
+        </article>
+
+        <!-- 8. HIGHLIGHT: 2027 / 01 / 25 -->
+        <article class="relative reveal">
+          <span class="timeline-dot absolute -right-[27px] sm:-right-[39px] top-8 w-3.5 h-3.5 rounded-full bg-[#fdf0d5] animate-pulse"></span>
+          <div class="milestone-highlight rounded-3xl p-7 sm:p-10 text-center">
+            <span class="inline-block px-4 py-1 rounded-full text-xs bg-[#e8c88b]/20 text-[#fdf0d5] border border-[#e8c88b]/45 mb-3">
+              يوم مولد القمر 🌙💍
+            </span>
+            <div dir="ltr" class="font-english text-2xl sm:text-3xl tracking-[0.12em] text-[#fdf0d5] font-semibold">
+              2027 / 01 / 25
+            </div>
+            <h3 class="font-poetic text-3xl sm:text-4xl text-[#fdf8f0] mt-2 mb-3">
+              مولد القمر ويوم الشبكة
+            </h3>
+            <p class="text-[#eadce0] leading-loose text-sm sm:text-base max-w-lg mx-auto">
+              ده مش بس يوم عيد ميلادك.. ده يوم مولد القمر، واليوم اللي هنلبس فيه الدبل والشبكة ونربط عمرنا ببعض للأبد.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. GRAND WAX-SEALED LOVE LETTER                           -->
+    <!-- ========================================================= -->
+    <section id="letter-section" class="max-w-3xl mx-auto px-5 sm:px-6 py-16 text-center reveal">
+      <div class="mb-8">
+        <span dir="ltr" class="font-english text-sm tracking-[0.26em] text-[#e8c88b] uppercase block mb-2">From My Heart To Yours</span>
+        <h2 class="font-poetic text-3xl sm:text-4xl text-[#fdf8f0]">رسالةُ القلب.. مختومةٌ باسمكِ</h2>
+      </div>
+
+      <div class="glass-card rounded-[2.2rem] p-7 sm:p-11 border-[#e8c88b]/40 relative overflow-hidden">
+        <!-- Wax Seal Trigger -->
+        <div id="sealContainer" class="py-6">
+          <p class="text-sm sm:text-base text-[#cabdc4] mb-6">اضغطي على الختم الذهبي عشان تفتحي الرسالة</p>
+          <button id="openLetterBtn" type="button"
+            class="envelope-seal w-24 h-24 rounded-full mx-auto flex flex-col items-center justify-center text-[#140f1a] cursor-pointer">
+            <span dir="ltr" class="font-english font-bold text-xl tracking-wider leading-none">A &amp; Y</span>
+            <span class="text-[11px] font-bold mt-1">افتحي</span>
+          </button>
+        </div>
+
+        <!-- Revealed Letter Content -->
+        <div id="letterBody" class="letter-body text-right sm:text-center">
+          <div class="w-20 h-px bg-gradient-to-r from-transparent via-[#e8c88b]/60 to-transparent mx-auto mb-7"></div>
+          <p class="font-ruqaa text-3xl text-[#e8c88b] mb-6">يا ياسمين...</p>
+          <p class="font-poetic text-xl sm:text-2xl leading-[2.15] text-[#fdf8f0] max-w-2xl mx-auto">
+            لو جمعوا كل قصائد الغزل في الدنيا، وكل نجوم السما، وكل الورد اللي اتولد في الربيع، مش هيوفوا لحظة واحدة من سحرك ولا نظرة من عينيكي. إنتي مش بس أجمل بنت شافتها عيني.. إنتي المعنى الوحيد للجمال أصلاً. حبك مش قصة بدأت يوم ما اتقدمتلك، ده حلم قديم عاش في قلبي سنين طويلة واتخمر بالصبر والشوق لحد ما ربنا كرمني وجيتي تملأي دنيتي نور. إنتي القمر اللي بيضوي ليلي، والوردة اللي الدنيا كلها بتستنى ضحكتها عشان تبتسم. بحبك حب فوق الوصف، وفوق الكلام، وفوق أي حاجة ممكن تتكتب.. ولسه أجمل حكاية في عمرنا هتبدأ في يوم مولدك.
+          </p>
+          <p class="font-poetic text-2xl text-[#d4a5a5] mt-8">
+            — عبدالرحمن ❤️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. INTERACTIVE FINALE CELEBRATION BUTTON                  -->
+    <!-- ========================================================= -->
+    <section id="finale" class="max-w-2xl mx-auto px-6 pt-8 pb-36 text-center reveal">
+      <div class="w-28 h-px bg-gradient-to-r from-transparent via-[#d4a5a5]/60 to-transparent mx-auto mb-10"></div>
+
+      <button id="celebrateBtn" type="button"
+        class="pulse-glow px-10 py-4 rounded-full bg-gradient-to-l from-[#e8c88b] via-[#fdf0d5] to-[#d4a5a5] text-[#140f1a] font-bold text-lg shadow-[0_14px_40px_rgba(232,200,139,0.35)] hover:-translate-y-1 active:scale-95 transition cursor-pointer">
+        اضغطي هنا يا قمري ✨
+      </button>
+
+      <!-- Floating Creative Finale Message Card -->
+      <div id="finaleCard" class="finale-reveal mt-10">
+        <div class="glass-card rounded-[2rem] p-8 sm:p-11 border-[#e8c88b]/55 bg-gradient-to-b from-[#23162b]/90 to-[#120c18]/95">
+          <div class="text-5xl mb-5 select-none" aria-hidden="true">🌹✨</div>
+          <p class="font-poetic text-2xl sm:text-3xl text-[#fdf0d5] leading-[1.9] mb-6">
+            ابتسمتي؟ يجب على الوردة أن تبتسم دائماً.. لأن الدنيا بتزهر بيكي، وإنتي أجمل حاجة حصلت في عمري.
+          </p>
+          <div class="w-16 h-px bg-[#e8c88b]/50 mx-auto my-5"></div>
+          <p class="font-poetic text-xl text-[#e8c88b]">
+            — عبدالرحمن <span dir="ltr" class="font-english tracking-wider">(A &amp; Y)</span>
+          </p>
+        </div>
+      </div>
+
+      <p dir="ltr" class="font-english text-xs sm:text-sm tracking-[0.24em] text-[#cabdc4]/55 mt-14 uppercase">
+        Abdelrahman &amp; Yasmine — Written In The Stars
+      </p>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================
+    // 1. Background Cosmic Stars & Golden Dust Canvas
+    // =========================================================
+    const starsCanvas = document.getElementById('starsCanvas');
+    const sCtx = starsCanvas.getContext('2d');
+    let dustParticles = [];
+
+    function resizeCanvases() {
+      starsCanvas.width = window.innerWidth;
+      starsCanvas.height = window.innerHeight;
+      celebrationCanvas.width = window.innerWidth;
+      celebrationCanvas.height = window.innerHeight;
+    }
+
+    function createDust() {
+      dustParticles = [];
+      const count = Math.min(110, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+      for (let i = 0; i < count; i++) {
+        const isRose = Math.random() > 0.58;
+        dustParticles.push({
+          x: Math.random() * starsCanvas.width,
+          y: Math.random() * starsCanvas.height,
+          r: Math.random() * 1.9 + 0.4,
+          vx: (Math.random() - 0.5) * 0.2,
+          vy: (Math.random() - 0.5) * 0.2 - 0.06,
+          alpha: Math.random() * 0.65 + 0.2,
+          pulse: Math.random() * Math.PI * 2,
+          color: isRose ? '212, 165, 165' : '232, 200, 139'
+        });
+      }
+    }
+
+    function animateDust() {
+      sCtx.clearRect(0, 0, starsCanvas.width, starsCanvas.height);
+      for (const p of dustParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += 0.016;
+        if (p.x < 0) p.x = starsCanvas.width;
+        if (p.x > starsCanvas.width) p.x = 0;
+        if (p.y < 0) p.y = starsCanvas.height;
+        if (p.y > starsCanvas.height) p.y = 0;
+
+        const a = p.alpha * (0.5 + 0.5 * Math.sin(p.pulse));
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(${p.color}, ${a})`;
+        sCtx.shadowBlur = 10;
+        sCtx.shadowColor = `rgba(${p.color}, 0.85)`;
+        sCtx.fill();
+      }
+      sCtx.shadowBlur = 0;
+      requestAnimationFrame(animateDust);
+    }
+
+    // =========================================================
+    // 2. Celebration Canvas (Falling Hearts, Stars & Sparkles)
+    // =========================================================
+    const celebrationCanvas = document.getElementById('celebrationCanvas');
+    const cCtx = celebrationCanvas.getContext('2d');
+    const screenShimmer = document.getElementById('screenShimmer');
+    let showerItems = [];
+    let showerRunning = false;
+
+    function launchCelebrationShower(amount = 75) {
+      // Trigger Golden Screen Shimmer
+      screenShimmer.classList.remove('active');
+      void screenShimmer.offsetWidth;
+      screenShimmer.classList.add('active');
+
+      const symbols = ['✨', '♥', '✦', '💖', '⭐', '🌹'];
+      const colors = ['#e8c88b', '#fdf0d5', '#d4a5a5', '#f2b6c2'];
+      for (let i = 0; i < amount; i++) {
+        showerItems.push({
+          x: Math.random() * celebrationCanvas.width,
+          y: -20 - Math.random() * celebrationCanvas.height * 0.65,
+          vx: (Math.random() - 0.5) * 1.8,
+          vy: 1.8 + Math.random() * 3.1,
+          size: 16 + Math.random() * 18,
+          symbol: symbols[Math.floor(Math.random() * symbols.length)],
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.9 + Math.random() * 0.1,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.02 + Math.random() * 0.03
+        });
+      }
+
+      if (!showerRunning) {
+        showerRunning = true;
+        animateShower();
+      }
+    }
+
+    function animateShower() {
+      cCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+      showerItems = showerItems.filter((item) => item.y < celebrationCanvas.height + 50 && item.alpha > 0.02);
+
+      for (const item of showerItems) {
+        item.sway += item.swaySpeed;
+        item.x += item.vx + Math.sin(item.sway) * 0.8;
+        item.y += item.vy;
+        if (item.y > celebrationCanvas.height * 0.78) {
+          item.alpha -= 0.015;
+        }
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, item.alpha);
+        cCtx.font = `${item.size}px serif`;
+        cCtx.fillStyle = item.color;
+        cCtx.shadowBlur = 14;
+        cCtx.shadowColor = item.color;
+        cCtx.fillText(item.symbol, item.x, item.y);
+        cCtx.restore();
+      }
+
+      if (showerItems.length > 0) {
+        requestAnimationFrame(animateShower);
+      } else {
+        showerRunning = false;
+        cCtx.clearRect(0, 0, celebrationCanvas.width, celebrationCanvas.height);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvases();
+      createDust();
+    });
+
+    // =========================================================
+    // 3. Password Gate Logic
+    // =========================================================
+    const lockScreen = document.getElementById('lockScreen');
+    const unlockForm = document.getElementById('unlockForm');
+    const passwordInput = document.getElementById('passwordInput');
+    const lockError = document.getElementById('lockError');
+    const acceptedNames = ['ياسمين', 'yasmine', 'yasmin', 'ياسمينه'];
+
+    unlockForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const val = passwordInput.value.trim().toLowerCase();
+      if (acceptedNames.includes(val)) {
+        lockError.textContent = '';
+        launchCelebrationShower(65);
+        lockScreen.classList.add('unlocked');
+        try {
+          await bgAudio.play();
+          setPlayingUI(true);
+        } catch {
+          // Audio waits for user gesture or local file selection
+        }
+      } else {
+        lockError.textContent = 'الاسم الذي يحمله قلبي أجمل من ذلك..';
+        passwordInput.classList.remove('shake');
+        void passwordInput.offsetWidth;
+        passwordInput.classList.add('shake');
+      }
+    });
+
+    // =========================================================
+    // 4. Wax-Sealed Love Letter Reveal
+    // =========================================================
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const sealContainer = document.getElementById('sealContainer');
+    const letterBody = document.getElementById('letterBody');
+
+    openLetterBtn.addEventListener('click', () => {
+      sealContainer.style.display = 'none';
+      letterBody.classList.add('open');
+      launchCelebrationShower(40);
+    });
+
+    // =========================================================
+    // 5. Final Interactive Celebration Button
+    // =========================================================
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const finaleCard = document.getElementById('finaleCard');
+
+    celebrateBtn.addEventListener('click', () => {
+      launchCelebrationShower(95);
+      finaleCard.classList.add('show');
+      celebrateBtn.textContent = 'أعيدي المطر والنجوم يا قمري ✨';
+    });
+
+    // =========================================================
+    // 6. Scroll Reveal Observer
+    // =========================================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // =========================================================
+    // 7. Live Countdown to 2027-01-25 00:00:00
+    // =========================================================
+    const targetDate = new Date('2027-01-25T00:00:00+02:00').getTime();
+
+    function updateCountdown() {
+      const diff = targetDate - Date.now();
+      if (diff <= 0) {
+        ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach((id) => {
+          document.getElementById(id).textContent = '00';
+        });
+        const msg = document.getElementById('cd-message');
+        msg.textContent = 'كل سنة وإنتي طيبة يا ياسمين.. يوم مولد القمر ويوم شبكتنا 🌙💍';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // =========================================================
+    // 8. Floating Audio Player
+    // =========================================================
+    const bgAudio = document.getElementById('bgAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const audioBar = document.getElementById('audioBar');
+    const audioStatus = document.getElementById('audioStatus');
+    const songLabel = document.getElementById('songLabel');
+    const audioFileInput = document.getElementById('audioFileInput');
+
+    function setPlayingUI(isPlaying) {
+      if (isPlaying) {
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        audioBar.classList.add('eq-playing');
+        audioStatus.textContent = 'شغّالة دلوقتي ♪';
+      } else {
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+        audioBar.classList.remove('eq-playing');
+      }
+    }
+
+    playPauseBtn.addEventListener('click', async () => {
+      if (bgAudio.paused) {
+        try {
+          await bgAudio.play();
+          setPlayingUI(true);
+        } catch {
+          audioStatus.textContent = 'اختاري ملف MP3 من الزرار اللي جنبي الأول';
+        }
+      } else {
+        bgAudio.pause();
+        setPlayingUI(false);
+        audioStatus.textContent = 'متوقفة مؤقتاً';
+      }
+    });
+
+    audioFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      bgAudio.src = URL.createObjectURL(file);
+      songLabel.textContent = file.name.replace(/\.[^/.]+$/, '');
+      try {
+        await bgAudio.play();
+        setPlayingUI(true);
+      } catch {
+        audioStatus.textContent = 'جاهزة — اضغطي تشغيل';
+      }
+    });
+
+    window.onload = () => {
+      resizeCanvases();
+      createDust();
+      animateDust();
+    };
+  </script>
+</body>
+</html>
